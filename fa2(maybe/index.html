@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--form stuff-->
+    <form onsubmit="return printReceipt();">
+        <!--getting the name-->
+    <label for="fname">Full Name:</label><br>
+    <input type="text" id="fname" name="fname"><br><br>
+    
+    <!--getting the grade and section-->
+    <label for="gradeSection">Grade and Section (n/a if u have none !!):</label><br>
+    <input type="text" id="gradeSection" name="gradeSection"><br><br>
+    
+
+    <!--getting the food of choice-->
+    <label for="food">Food:</label>
+    <select name="food" id="food">
+    <option value="Chicken meal (₱75)">Chicken meal (₱75)</option>
+    <option value="Pork meal (₱85)">Pork meal (₱85)</option>
+    <option value="Beef meal (₱105)">Beef meal (₱105)</option>
+    </select>
+    <br>
+    
+    <!--getting # of food-->
+    <label for="quantity">Quantity(Max of 5):</label>
+    <input type="number" id="quantity" name="quantity" min="1" max="5"><br><br>
+  
+    <!--asking whether the customer is a student, teacher, or faculty-->
+    <label for="cust">Customer Type: </label>
+    <select name="cust" id="cust">
+    <option value="Student">Student</option>
+    <option value="Teacher">Teacher</option>
+    <option value="Faculty">Faculty</option>
+    </select><br><br>
+    <input type="submit" value="Place order"><br><br>
+</form>
+<!--to add it into the website-->
+<h1 id="order"></h1><br>
+<p id="name"></p>
+<p id="section"></p>
+<p id="orders"></p>
+<p id="foods"></p>
+<p id="quan"></p>
+<p id="sub"></p>
+<p id="disc"></p>
+<p id="total"></p>
+<br>
+<p id="bye"></p>
+
+<!--getting all the values and calculating-->
+<script> 
+function printReceipt(){
+    //getting the variables and
+    var fname = document.getElementById("fname").value;
+    var grade = document.getElementById("gradeSection").value;
+    var food = document.getElementById("food").value;
+    var num = document.getElementById("quantity").value;
+    var cust = document.getElementById("cust").value;
+    var total = calculateSubtotal(food, num);
+    var disco = calculateDiscount(total, cust);
+
+
+    //making the order summary
+    document.getElementById("order").innerHTML="ORDER SUMMARY";
+    document.getElementById("name").innerHTML="Name: "+ fname;
+    document.getElementById("section").innerHTML="Grade & Section: "+ grade;
+    document.getElementById("foods").innerHTML="Order: "+ food;
+    document.getElementById("quan").innerHTML="Quantity: "+ num;
+    document.getElementById("sub").innerHTML="Subotal: ₱" + total;
+    document.getElementById("disc").innerHTML="Total: ₱" + disco;
+    
+    
+    
+    
+
+    //calculating for total
+    total = total - disco;
+    //so it shows up at the end !1
+    document.getElementById("total").innerHTML="Total: ₱" + total;
+    document.getElementById("bye").innerHTML="Thank you for your patronage!!";
+    //keeps it from reloading !!
+    return false;
+}
+//calculating food price(subtotal)
+    function calculateSubtotal(food, num){
+    var sum;
+    switch(food){
+        
+        case "Chicken meal (₱75)":
+            var x = 75;
+             sum = 75 * num;
+            break;
+        case "Pork meal (₱85)":
+            var x = 85;
+            sum = 85 * num;
+            break;
+        default:
+            var x = 105;
+            sum = 105 * num;
+            break;
+    
+    }
+    return sum;
+    }
+
+    //calculating for discount
+    function calculateDiscount(total, cust){
+    if(cust=="Teacher"||cust=="Faculty"){
+        var dis = 0;
+    }
+    else{
+        var dis = total*0.20;
+    }
+    return dis;
+    }
+</script>
+</body>
+</html>
